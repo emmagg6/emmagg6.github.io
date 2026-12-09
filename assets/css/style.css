@@ -70,10 +70,11 @@ p { margin: 0 0 1em; }
 em.key { color: var(--green); font-style: italic; }
 
 .lead {
-  margin: 0 0 0.9rem;
-  font-size: 1.08rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
   font-style: italic;
   color: var(--green);
+  text-align: center;
 }
 
 /* ---------- masthead ---------- */
