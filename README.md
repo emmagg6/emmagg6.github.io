@@ -10,8 +10,8 @@ Put a PDF in `blog/` and name it with the date first:
 blog/2026-12-01-on-sequence-models.pdf
 ```
 
-Commit and push. The post shows up on the home page (latest five) and on `/blog/`,
-newest first, titled from the file name ("On sequence models", 1 Dec 2026).
+Commit and push. The post shows up on `/blog/`, newest first, titled from the
+file name ("On sequence models", 1 Dec 2026).
 
 To set a proper title, add a one-line summary, or give a date to a file whose name
 has none, add an entry to `_data/blog.yml`:
@@ -24,6 +24,18 @@ has none, add an entry to `_data/blog.yml`:
 ```
 
 Avoid spaces in file names; use hyphens.
+
+## Edit selected publications
+
+The home page lists the papers in `_data/publications.yml`, in file order:
+
+```yaml
+- title: "Paper title"
+  authors: [Emma Graham, Co Author]   # your name is bolded automatically
+  url: https://doi.org/...
+  venue: "Conference or journal"
+  badge: Spotlight poster              # optional
+```
 
 ## Add photos
 

@@ -46,10 +46,28 @@ nav: about
   {%- endif %}
 </section>
 
-<section id="blog">
+<section id="publications">
   <div class="section-head">
-    <h2>Blog</h2>
-    <a class="more" href="{{ '/blog/' | relative_url }}">All posts →</a>
+    <h2>Selected Publications</h2>
+    <a class="more" href="{{ site.author.scholar }}"><span class="long">Google </span>Scholar →</a>
   </div>
-  {% include posts.html limit=5 %}
+  <ol class="pubs">
+    {%- for p in site.data.publications %}
+    {%- assign names = "" | split: "" -%}
+    {%- for a in p.authors -%}
+      {%- assign who = a | escape -%}
+      {%- if a == site.author.name -%}
+        {%- assign who = who | prepend: "<strong>" | append: "</strong>" -%}
+      {%- endif -%}
+      {%- assign names = names | push: who -%}
+    {%- endfor %}
+    <li>
+      <div>
+        <a class="title" href="{{ p.url }}">{{ p.title }}</a>
+        <p class="authors">{{ names | array_to_sentence_string }}</p>
+        <p class="venue">{{ p.venue }}{% if p.badge %}<span class="badge">{{ p.badge }}</span>{% endif %}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
 </section>

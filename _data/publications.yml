@@ -1,0 +1,19 @@
+# Selected publications on the home page, shown in this order.
+# Your name (author.name in _config.yml) is bolded automatically.
+# `badge` is optional (e.g. an award or spotlight).
+
+- title: "Three Tiers of Computation in Transformers and in Brain Architectures"
+  authors: [Emma Graham, Richard Granger]
+  url: https://doi.org/10.1145/3844612
+  venue: "NeurIPS, LP4FM Workshop"
+  badge: Spotlight poster
+
+- title: "On Computations of Sequences"
+  authors: [Emma Graham]
+  url: https://digitalcommons.dartmouth.edu/dissertations/575
+  venue: "Ph.D. dissertation, Dartmouth College"
+
+- title: "Hierarchical Multi-agent Reinforcement Learning for Cyber Network Defense"
+  authors: [Aditya Vikram Singh, Ethan Rathbun, Emma Graham, Lisa Oakley, Simona Boboila, Alina Oprea, Peter Chin]
+  url: https://arxiv.org/abs/2410.17351
+  venue: "AAMAS (extended abstract) and RLC (full paper)"
