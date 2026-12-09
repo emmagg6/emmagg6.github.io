@@ -268,31 +268,21 @@ h2,
 }
 .photo .fig { font-family: var(--caps); color: var(--ink); letter-spacing: 0.03em; }
 
-/* ---------- publications (numbered like a bibliography) ---------- */
+/* ---------- publications ---------- */
 
 .pubs {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: pub;
 }
 .pubs li {
-  display: grid;
-  grid-template-columns: 2.1rem 1fr;
-  gap: 0.4rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--rule-light);
-  counter-increment: pub;
 }
 .pubs li:first-child { padding-top: 0.25rem; }
-.pubs li::before {
-  content: "[" counter(pub) "]";
-  padding-top: 0.05rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
 .pubs .title {
   color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
 }
 .pubs .title:hover { color: var(--green); text-decoration: underline; text-decoration-color: currentColor; }
@@ -408,7 +398,6 @@ h2,
   .path li:nth-child(3)::before { display: none; }
   .section-head h2 { font-size: 1.15rem; }
   .section-head .more .long { display: none; }
-  .pubs li { grid-template-columns: 1.7rem 1fr; }
   .posts li { grid-template-columns: 1fr; gap: 0.1rem; }
   .posts time { padding-top: 0; }
   .posts .nodate { display: none; }

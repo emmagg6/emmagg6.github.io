@@ -49,7 +49,8 @@ Drop image files into `assets/img/` (jpg, jpeg, png or webp):
 ## Edit text and links
 
 - Name, position, email, Scholar and LinkedIn: `_config.yml` (`author:`).
-- Bio and the I–IV path boxes: `index.html`.
+- Bio and the I–IV path boxes: `index.html`. To link a phrase in the bio, wrap it:
+  `<a href="https://example.org/">Saxe Lab</a>`.
 - Colours and fonts: `assets/css/style.css` (variables at the top).
 
 ## Publish

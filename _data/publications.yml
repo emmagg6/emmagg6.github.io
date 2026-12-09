@@ -5,8 +5,8 @@
 - title: "Three Tiers of Computation in Transformers and in Brain Architectures"
   authors: [Emma Graham, Richard Granger]
   url: https://doi.org/10.1145/3844612
-  venue: "NeurIPS, LP4FM Workshop"
-  badge: Spotlight poster
+  venue: "ACM Transactions on Intelligent Systems and Technology (TIST)"
+  badge: Spotlight poster at NeurIPS
 
 - title: "On Computations of Sequences"
   authors: [Emma Graham]
