@@ -1,0 +1,55 @@
+---
+layout: default
+nav: about
+---
+{%- assign portrait = false -%}
+{%- assign photo = false -%}
+{%- for f in site.static_files -%}
+  {%- if f.path contains "/assets/img/portrait." -%}{%- assign portrait = f.path -%}{%- endif -%}
+  {%- if f.path contains "/assets/img/photo." -%}{%- assign photo = f.path -%}{%- endif -%}
+{%- endfor %}
+<section class="hero">
+  {%- if portrait %}
+  <img class="portrait" src="{{ portrait | relative_url }}" alt="Portrait of {{ site.author.name }}">
+  {%- else %}
+  <div class="portrait portrait--empty" aria-hidden="true"><span>EG</span></div>
+  {%- endif %}
+  <div class="id">
+    <h1>{{ site.author.name }}</h1>
+    <p class="role">{{ site.author.position }}<br><span class="affil">{{ site.author.affiliation }}</span></p>
+    <p class="email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+    <ul class="links">
+      <li><a href="{{ site.author.scholar }}">Google Scholar</a></li>
+      <li><a href="{{ site.author.linkedin }}">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>My research explores the <em class="key">mathematical foundations of intelligence</em>, combining theoretical computer science, statistical physics, and machine learning inspired by neuroscience. Previously, I completed my Ph.D. at Dartmouth with Rick Granger, studying the computations of deep sequence models and representation learning. As a Master’s student in Machine Learning at UCL, I explored continual learning with the Saxe Lab, in collaboration with the Gatsby Computational Neuroscience Unit. My undergraduate studies were in Mathematics, Systems Engineering, and Applied Math, at the University of Virginia. In addition to academics, I have learned tremendously from my teaching experience and work in public service.</p>
+
+  <ol class="path" aria-label="Path so far">
+    <li><span class="n">I</span><span class="place">Virginia</span><span class="what">Undergraduate</span></li>
+    <li><span class="n">II</span><span class="place">UCL</span><span class="what">Master’s</span></li>
+    <li><span class="n">III</span><span class="place">Dartmouth</span><span class="what">Ph.D.</span></li>
+    <li class="now"><span class="n">IV</span><span class="place">Dartmouth</span><span class="what">Postdoc</span></li>
+  </ol>
+
+  {%- if photo %}
+  <figure class="photo">
+    <img src="{{ photo | relative_url }}" alt="{{ site.photo_caption | default: 'Photo' | escape }}">
+    {%- if site.photo_caption and site.photo_caption != "" %}
+    <figcaption><span class="fig">Figure 1.</span> {{ site.photo_caption }}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- endif %}
+</section>
+
+<section id="blog">
+  <div class="section-head">
+    <h2>Blog</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All posts →</a>
+  </div>
+  {% include posts.html limit=5 %}
+</section>

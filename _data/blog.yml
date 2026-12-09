@@ -1,0 +1,7 @@
+# Optional details for blog PDFs, keyed by file name.
+# Without an entry here, the title comes from the file name
+# (2026-12-01-on-sequence-models.pdf -> "On sequence models", 1 Dec 2026).
+# `date:` sets the date shown and the sort order (it overrides a date in the file name).
+
+"2026-12-10-on-definitions-of-intelligence.pdf":
+  # summary: "Intelligence still has no agreed definition. A short note on why mathematics offers a way to describe intelligent systems unambiguously."
