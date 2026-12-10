@@ -59,7 +59,7 @@ or give a date to a file whose name has none, add an entry to `_data/blog.yml`:
 
 Avoid spaces in file names; use hyphens.
 
-## Edit selected publications
+## Edit Research Spotlights
 
 The home page lists the papers in `_data/publications.yml`, in file order:
 

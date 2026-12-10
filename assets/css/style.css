@@ -104,11 +104,28 @@ em.key { color: var(--green); font-style: italic; }
 /* ---------- hero ---------- */
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 9.5rem 1fr;
   gap: 2rem;
   align-items: center;
   margin: 3.5rem 0 3rem;
+}
+/* faint mountain ridges behind the name block */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: -0.75rem;
+  height: 9.5rem;
+  background: url("../mountains.svg") center bottom / 100% 100% no-repeat;
+  opacity: 0.6;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
 }
 
 .portrait {
@@ -515,6 +532,7 @@ h2,
     margin: 2.25rem 0 2.25rem;
   }
   .portrait { width: 8rem; }
+  .hero::before { height: 6.5rem; background-size: 170% 100%; background-position: left bottom; }
   .portrait--empty { font-size: 2.2rem; }
   .photo img { max-height: 18rem; }
   .path { grid-template-columns: 1fr 1fr; gap: 0.9rem 1.5rem; }

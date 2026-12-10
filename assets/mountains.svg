@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8c6d1" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#b8c6d1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00693e" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#00693e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- distant range -->
+  <path fill="url(#far)" d="M0 300V210L70 172 130 190 210 122 280 150 360 96 430 140 500 112 580 42 650 106 720 86 800 140 880 100 960 130 1040 72 1120 120 1200 102V300Z"/>
+  <path fill="none" stroke="#b8c6d1" stroke-opacity=".7" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="M0 210L70 172 130 190 210 122 280 150 360 96 430 140 500 112 580 42 650 106 720 86 800 140 880 100 960 130 1040 72 1120 120 1200 102"/>
+  <!-- near range -->
+  <path fill="url(#near)" d="M0 300V250L110 216 190 240 300 186 390 230 480 200 560 244 680 190 790 234 900 205 1010 240 1100 214 1200 234V300Z"/>
+</svg>
