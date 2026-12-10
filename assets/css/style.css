@@ -11,6 +11,7 @@
 @font-face { font-family: "LM Roman Caps"; src: url("../fonts/lmromancaps10-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "LM Sans"; src: url("../fonts/lmsans10-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "LM Sans"; src: url("../fonts/lmsans10-oblique.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "LM Sans"; src: url("../fonts/lmsans10-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
   --ink: #1f2a33;
@@ -42,7 +43,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--sans);
   line-height: 1.55;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
