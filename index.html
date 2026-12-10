@@ -5,7 +5,7 @@ nav: about
 {%- assign portrait = false -%}
 {%- assign photo = false -%}
 {%- for f in site.static_files -%}
-  {%- if f.path contains "/assets/img/portrait." -%}{%- assign portrait = f.path -%}{%- endif -%}
+  {%- if f.path contains "/assets/img/portrait." or f.path contains "/assets/profile." -%}{%- assign portrait = f.path -%}{%- endif -%}
   {%- if f.path contains "/assets/img/photo." -%}{%- assign photo = f.path -%}{%- endif -%}
 {%- endfor %}
 <section class="hero">

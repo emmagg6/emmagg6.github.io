@@ -71,13 +71,17 @@ The home page lists the papers in `_data/publications.yml`, in file order:
   badge: Spotlight poster              # optional
 ```
 
-## Add photos
+## Photos
 
-Drop image files into `assets/img/` (jpg, jpeg, png or webp):
+The profile picture is `assets/profile.jpeg` (or `assets/img/portrait.jpg`). It is
+shown as a square cropped from the top, fading out to the right into your name.
+Behind the name, `assets/mountains.svg` continues the ridgelines traced from this
+photo, so if you swap the photo the lines won't line up with the new one.
+
+Other images go in `assets/img/` (jpg, jpeg, png or webp):
 
 | File name        | Where it appears                                            |
 | ---------------- | ----------------------------------------------------------- |
-| `portrait.jpg`   | Next to your name. Shows "EG" initials until it exists. Cropped to 4:5. |
 | `photo.jpg`      | Optional, under the About text. Caption via `photo_caption` in `_config.yml`. |
 
 ## Edit text and links
