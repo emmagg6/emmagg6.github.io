@@ -5,15 +5,16 @@
 - title: "Three Tiers of Computation in Transformers and in Brain Architectures"
   authors: [Emma Graham, Richard Granger]
   url: https://doi.org/10.1145/3844612
-  venue: "ACM Transactions on Intelligent Systems and Technology (TIST)"
-  badge: Spotlight poster at NeurIPS
+  venue: "ACM Transactions on Intelligent Systems and Technology (TIST) 2026"
+  badge: Spotlight at NeurIPS
 
 - title: "On Computations of Sequences"
   authors: [Emma Graham]
   url: https://digitalcommons.dartmouth.edu/dissertations/575
-  venue: "Ph.D. dissertation, Dartmouth College"
+  venue: "Ph.D. dissertation, Dartmouth College (2026)"
 
 - title: "Hierarchical Multi-agent Reinforcement Learning for Cyber Network Defense"
   authors: [Aditya Vikram Singh, Ethan Rathbun, Emma Graham, Lisa Oakley, Simona Boboila, Alina Oprea, Peter Chin]
   url: https://arxiv.org/abs/2410.17351
-  venue: "AAMAS (extended abstract) and RLC (full paper)"
+  venue: "RLC 2025"
+  badge: AAMAS extended abstract
