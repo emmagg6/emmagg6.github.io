@@ -142,15 +142,6 @@ em.key { color: var(--green); font-style: italic; }
   line-height: 1.45;
 }
 .id .affil { font-style: italic; color: var(--muted); }
-.id .email {
-  margin: 0 0 0.5rem;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  overflow-wrap: anywhere;
-}
-.id .email a { color: var(--ink); text-decoration-color: var(--rule); }
-.id .email a:hover { color: var(--green); text-decoration-color: currentColor; }
-
 .links {
   display: flex;
   align-items: center;

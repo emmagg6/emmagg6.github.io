@@ -17,18 +17,24 @@ nav: about
   <div class="id">
     <h1>{{ site.author.name }}</h1>
     <p class="role">{{ site.author.position }}<br><span class="affil">{{ site.author.affiliation }}</span></p>
-    <p class="email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
     <ul class="links">
+      <li><a href="mailto:{{ site.author.email }}" aria-label="Email {{ site.author.email }}" title="{{ site.author.email }}"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a></li>
       <li><a href="{{ site.author.scholar }}" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li>
       <li><a href="{{ site.author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
     </ul>
   </div>
 </section>
 
-<section id="about">
-  <h2>About</h2>
+<section id="welcome">
+  <h2>Welcome!</h2>
+  <p>Hi, I'm Emma and I am a Postdoctoral Researcher at Dartmouth College.</p>
+</section>
+
+<section id="interests">
+  <h2>Interests</h2>
   <!-- <p class="lead">If you cannot create intelligence, do you really understand it?</p> -->
-  <p>My research explores the mathematical foundations of intelligence, combining computational theory and machine learning inspired by neuroscience. I completed my Ph.D. at Dartmouth with Rick Granger, studying the computations of deep sequence models and representation learning. As a Master’s student in Machine Learning at UCL, I explored continual learning with the Saxe Lab, in collaboration with the <a href="https://www.gatsby.org.uk/neuroscience/activity/gatsby-computational-neuroscience-unit/">Gatsby Computational Neuroscience Unit</a>. My undergraduate studies were in mathematics, systems engineering, and applied math, at the University of Virginia.</p>
+  <p>My research explores the mathematical foundations of intelligence, combining computational theory and machine learning inspired by neuroscience.</p>
+  <p>I completed my Ph.D. at Dartmouth with Rick Granger, studying the computations of deep sequence models and representation learning. As a Master’s student in Machine Learning at UCL, I explored continual learning with the Saxe Lab, in collaboration with the <a href="https://www.gatsby.org.uk/neuroscience/activity/gatsby-computational-neuroscience-unit/">Gatsby Computational Neuroscience Unit</a>. My undergraduate studies were in mathematics, systems engineering, and applied math, at the University of Virginia.</p>
   <!-- <ol class="path" aria-label="Path so far">
     <li><span class="n">I</span><span class="place">Deep Learning</span><span class="what">UVA</span></li>
     <li><span class="n">II</span><span class="place">Reinforcement Learning</span><span class="what">UCL</span></li>
