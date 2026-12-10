@@ -8,3 +8,14 @@ vendor/
 
 # web posts are generated from _blog/ at build time
 blog/*/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

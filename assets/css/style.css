@@ -204,6 +204,8 @@ h2,
 .section-head .more:hover { text-decoration: underline; }
 
 .page .frametitle { margin-top: 3.5rem; margin-bottom: 0.4rem; font-size: 1.6rem; }
+.page .frametitle + .posts,
+.page .frametitle + .empty { margin-top: 1.75rem; }
 .subtitle {
   margin: 0 0 2rem;
   font-family: var(--sans);
