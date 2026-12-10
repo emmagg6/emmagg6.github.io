@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 918">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 840">
   <defs>
     <linearGradient id="fadeX" gradientUnits="userSpaceOnUse" x1="380" y1="0" x2="1700" y2="0">
       <stop offset="0" stop-color="#5d7a99" stop-opacity=".22"/>
@@ -10,7 +10,15 @@
       <stop offset=".55" stop-color="#b8c6d1" stop-opacity=".6"/>
       <stop offset="1" stop-color="#b8c6d1" stop-opacity=".25"/>
     </linearGradient>
+    <linearGradient id="fadeOut" gradientUnits="userSpaceOnUse" x1="1150" y1="0" x2="1850" y2="0">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="840">
+      <rect width="2600" height="840" fill="url(#fadeOut)"/>
+    </mask>
   </defs>
+  <g mask="url(#fade)">
   <!-- shaded band between the ridges, as in the photo; fades out to the right -->
   <path fill="url(#fadeX)" d="M380 226 437 224 447 217 456 224 471 224 475 220 502 224 512 219 527 221 528 224 567 227 577 224 578 219 609 217 620 209 638 208 640 205 668 212 672 208 706 205 717 200 729 202 790 186 860 214 930 192 1010 226 1100 200 1210 236 1330 214 1470 246 1630 230 1810 256 2010 246 2240 266 2600 262 2600 440 2050 424 1760 430 1520 406 1320 414 1150 388 1010 398 900 372 800 384 729 377 685 372 683 367 667 358 616 352 553 352 524 346 503 337 466 337 410 344Z"/>
   <g fill="none" stroke="url(#lineX)" stroke-linejoin="round" stroke-linecap="round">
@@ -27,5 +35,6 @@
     <path stroke-width="1.4" stroke-opacity="0.40" d="M410 344 466 337 503 337 524 346 553 352 616 352 667 358 683 367 685 372 729 377 800 385 900 373 1010 400 1150 392 1320 420 1520 414 1760 441 2050 439 2600 462"/>
     <path stroke-width="1.4" stroke-opacity="0.22" d="M410 344 466 337 503 337 524 346 553 352 616 352 667 358 683 367 685 372 729 377 800 385 900 375 1010 403 1150 396 1320 426 1520 422 1760 452 2050 453 2600 484"/>
     <path stroke-width="1.4" stroke-opacity="0.30" d="M410 344 466 337 503 337 524 346 553 352 616 352 667 358 683 367 685 372 729 377 800 383 900 371 1010 396 1150 384 1320 408 1520 398 1760 419 2050 409 2600 418"/>
+  </g>
   </g>
 </svg>
