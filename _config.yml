@@ -21,8 +21,9 @@ author:
 photo_caption: ""
 
 # Blog --------------------------------------------------------------------
-# Put PDFs in blog/ named YYYY-MM-DD-title-of-post.pdf. Optional titles and
-# summaries go in _data/blog.yml. See README.md.
+# Web posts: write LaTeX in _blog/YYYY-MM-DD-short-name/post.tex (see README.md).
+# PDF-only posts: put PDFs in blog/ named YYYY-MM-DD-title-of-post.pdf, with
+# optional titles and summaries in _data/blog.yml.
 
 markdown: kramdown
 permalink: pretty
@@ -32,3 +33,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - scripts

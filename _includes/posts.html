@@ -1,16 +1,25 @@
 {%- comment -%}
-  Lists every PDF in blog/, newest first.
-  Date: from a YYYY-MM-DD- file name prefix, or `date:` in _data/blog.yml (which wins).
-  Title: from the file name, or `title:` in _data/blog.yml.
+  Lists blog posts, newest first. Two kinds:
+  - web posts: pages built from LaTeX in _blog/ (layout: post)
+  - PDF posts: PDFs placed directly in blog/, dated from a YYYY-MM-DD- file name
+    prefix or `date:` in _data/blog.yml, titled from the file name or `title:`.
   Usage: {% include posts.html limit=5 %}
 {%- endcomment -%}
 {%- assign lim = include.limit | default: 1000 -%}
 {%- assign dated = "" | split: "" -%}
 {%- assign undated = "" | split: "" -%}
+{%- for pg in site.pages -%}
+  {%- if pg.layout == "post" -%}
+    {%- assign iso = pg.date | date: "%Y-%m-%d" -%}
+    {%- assign key = iso | append: "|page|" | append: pg.url -%}
+    {%- assign dated = dated | push: key -%}
+  {%- endif -%}
+{%- endfor -%}
 {%- for f in site.static_files -%}
   {%- assign ext = f.extname | downcase -%}
   {%- assign top = f.path | slice: 0, 6 -%}
-  {%- if ext == ".pdf" and top == "/blog/" -%}
+  {%- assign rest = f.path | remove_first: "/blog/" -%}
+  {%- if ext == ".pdf" and top == "/blog/" -%}{%- unless rest contains "/" -%}
     {%- assign meta = site.data.blog[f.name] -%}
     {%- assign c4 = f.basename | slice: 4 -%}
     {%- assign c7 = f.basename | slice: 7 -%}
@@ -18,13 +27,13 @@
     {%- assign iso = "" -%}
     {%- if c4 == "-" and c7 == "-" and yr > 1900 -%}{%- assign iso = f.basename | slice: 0, 10 -%}{%- endif -%}
     {%- if meta.date -%}{%- assign iso = meta.date | date: "%Y-%m-%d" -%}{%- endif -%}
-    {%- assign key = iso | append: "|" | append: f.path -%}
+    {%- assign key = iso | append: "|pdf|" | append: f.path -%}
     {%- if iso != "" -%}
       {%- assign dated = dated | push: key -%}
     {%- else -%}
       {%- assign undated = undated | push: key -%}
     {%- endif -%}
-  {%- endif -%}
+  {%- endunless -%}{%- endif -%}
 {%- endfor -%}
 {%- assign dated = dated | sort | reverse -%}
 {%- assign undated = undated | sort -%}
@@ -36,21 +45,32 @@
 {%- for key in all limit: lim -%}
   {%- assign parts = key | split: "|" -%}
   {%- assign iso = parts[0] -%}
-  {%- assign f = site.static_files | where: "path", parts[1] | first -%}
-  {%- assign meta = site.data.blog[f.name] -%}
-  {%- assign c4 = f.basename | slice: 4 -%}
-  {%- assign c7 = f.basename | slice: 7 -%}
-  {%- assign yr = f.basename | slice: 0, 4 | plus: 0 -%}
-  {%- if c4 == "-" and c7 == "-" and yr > 1900 -%}
-    {%- assign raw = f.basename | slice: 11, 400 -%}
+  {%- if parts[1] == "page" -%}
+    {%- assign pg = site.pages | where: "url", parts[2] | first -%}
+    {%- assign href = pg.url | relative_url -%}
+    {%- assign title = pg.title -%}
+    {%- assign summary = pg.summary | strip_html | truncatewords: 40 -%}
+    {%- assign kind = "" -%}
   {%- else -%}
-    {%- assign raw = f.basename -%}
-  {%- endif -%}
-  {%- assign raw = raw | replace: "-", " " | replace: "_", " " | strip -%}
-  {%- assign head = raw | slice: 0 | upcase -%}
-  {%- assign tail = raw | slice: 1, 400 -%}
-  {%- assign title = head | append: tail -%}
-  {%- if meta.title -%}{%- assign title = meta.title -%}{%- endif -%}
+    {%- assign f = site.static_files | where: "path", parts[2] | first -%}
+    {%- assign meta = site.data.blog[f.name] -%}
+    {%- assign c4 = f.basename | slice: 4 -%}
+    {%- assign c7 = f.basename | slice: 7 -%}
+    {%- assign yr = f.basename | slice: 0, 4 | plus: 0 -%}
+    {%- if c4 == "-" and c7 == "-" and yr > 1900 -%}
+      {%- assign raw = f.basename | slice: 11, 400 -%}
+    {%- else -%}
+      {%- assign raw = f.basename -%}
+    {%- endif -%}
+    {%- assign raw = raw | replace: "-", " " | replace: "_", " " | strip -%}
+    {%- assign head = raw | slice: 0 | upcase -%}
+    {%- assign tail = raw | slice: 1, 400 -%}
+    {%- assign title = head | append: tail -%}
+    {%- if meta.title -%}{%- assign title = meta.title -%}{%- endif -%}
+    {%- assign href = f.path | relative_url | uri_escape -%}
+    {%- assign summary = meta.summary -%}
+    {%- assign kind = "pdf" -%}
+  {%- endif %}
   <li>
     {%- if iso != "" %}
     <time datetime="{{ iso }}">{{ iso | date: "%-d %b %Y" }}</time>
@@ -58,9 +78,9 @@
     <span class="nodate"></span>
     {%- endif %}
     <div class="entry">
-      <a class="title" href="{{ f.path | relative_url | uri_escape }}">{{ title }}</a><span class="kind">pdf</span>
-      {%- if meta.summary %}
-      <p class="summary">{{ meta.summary }}</p>
+      <a class="title" href="{{ href }}">{{ title }}</a>{% if kind != "" %}<span class="kind">{{ kind }}</span>{% endif %}
+      {%- if summary and summary != "" %}
+      <p class="summary">{{ summary }}</p>
       {%- endif %}
     </div>
   </li>

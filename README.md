@@ -1,26 +1,60 @@
 # emmagg6.github.io
 
-Personal site, built by GitHub Pages with Jekyll. No build step on your machine.
+Personal site, built with Jekyll and deployed by a GitHub Action on every push to
+`main`. No build step on your machine.
 
-## Add a blog post
+## Write a blog post in LaTeX
 
-Put a PDF in `blog/` and name it with the date first:
+Each post is a folder in `_blog/`, named with the date and a short name:
+
+```
+_blog/2026-12-10-on-definitions-of-intelligence/
+    post.tex     the post: an ordinary LaTeX article
+    refs.bib     optional; cite with \cite{key} and \bibliography{refs}
+    fig.png      optional figures
+    post.pdf     optional; linked as "PDF" on the post page
+```
+
+Commit and push. The Action converts `post.tex` with pandoc into a page at
+`/blog/on-definitions-of-intelligence/`, in the site's own fonts and layout, and lists it
+on `/blog/`, newest first.
+
+- **Title** comes from `\title{}`. **Date** comes from the folder name.
+- **Summary** in the blog list comes from `\begin{abstract}…\end{abstract}`,
+  which is also shown on the post page.
+- **Math**: inline `$…$`, `equation`, `align` and other amsmath environments;
+  `\label`/`\eqref` give numbered, linked equations. Your `\newcommand` macros work.
+- **Citations**: `\cite{}` with a `.bib` file gives numbered [1] references (IEEE
+  style). To use another style, put any `.csl` file from
+  https://www.zotero.org/styles in the post folder.
+- **Figures**: `\includegraphics{fig}` with a PNG, JPG or SVG next to the `.tex`
+  (browsers can't show PDF figures; keep a PNG copy of any PDF figure). Captions are
+  numbered and `\ref{fig:…}` works.
+- Sections, footnotes, lists, quotes, tables and links all carry over. TikZ and
+  custom packages that draw things don't; export those as images.
+
+The same `post.tex` still compiles normally with pdflatex or Overleaf, which is how
+you make `post.pdf`.
+
+If a post fails to convert, the site keeps its previous version and the Action shows
+the error under the repository's **Actions** tab.
+
+## Add a PDF-only post
+
+You can still put a PDF straight into `blog/`, named with the date first:
 
 ```
 blog/2026-12-01-on-sequence-models.pdf
 ```
 
-Commit and push. The post shows up on `/blog/`, newest first, titled from the
-file name ("On sequence models", 1 Dec 2026).
-
-To set a proper title, add a one-line summary, or give a date to a file whose name
-has none, add an entry to `_data/blog.yml`:
+It's listed with a "pdf" tag and opens as the PDF. To set its title, add a summary,
+or give a date to a file whose name has none, add an entry to `_data/blog.yml`:
 
 ```yaml
-"2026-12-10-on-definitions-of-intelligence.pdf":
-  title: "On Definitions of Intelligence"   # optional, otherwise from the file name
+"2026-12-01-on-sequence-models.pdf":
+  title: "On Sequence Models"   # optional, otherwise from the file name
   summary: "One or two sentences shown under the title."
-  date: 2026-12-10                          # only needed if the file name has no date
+  date: 2026-12-01              # only needed if the file name has no date
 ```
 
 Avoid spaces in file names; use hyphens.
@@ -55,19 +89,23 @@ Drop image files into `assets/img/` (jpg, jpeg, png or webp):
 
 ## Publish
 
-1. Push to `main`.
-2. On GitHub: Settings → Pages → Build and deployment → Source: *Deploy from a branch*,
-   Branch: `main`, folder `/ (root)`.
-3. The site goes live at https://emmagg6.github.io within a minute or two.
+1. One-time setup: on GitHub, Settings → Pages → Build and deployment →
+   Source: **GitHub Actions**. (The workflow is `.github/workflows/pages.yml`.)
+2. Push to `main`. The site goes live at https://emmagg6.github.io within a
+   couple of minutes; progress shows under the repository's **Actions** tab.
 
 ## Preview locally (optional)
 
+Needs pandoc (`brew install pandoc`) and Ruby with Bundler:
+
 ```
+python3 scripts/build_posts.py
 bundle install
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000.
+Then open http://localhost:4000. The generated post pages in `blog/<name>/` are
+ignored by git; the Action rebuilds them on every push.
 
 ## Notes
 

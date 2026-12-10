@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      {%- if page.pdf %} · <a href="{{ page.pdf }}">PDF</a>{% endif %}
+    </p>
+  </header>
+
+  {%- if page.summary %}
+  <div class="abstract">
+    <p class="abstract-label">Abstract</p>
+    {{ page.summary }}
+  </div>
+  {%- endif %}
+
+  <div class="post-body">
+{{ content }}
+  </div>
+
+  <footer class="post-foot">
+    <a href="{{ '/blog/' | relative_url }}">← All posts</a>
+  </footer>
+</article>
+{%- if page.math %}
+<script>
+  window.MathJax = { tex: { tags: "ams" }, chtml: { scale: 1 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+{%- endif %}
