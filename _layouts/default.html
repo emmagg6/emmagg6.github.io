@@ -22,6 +22,7 @@
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
       <nav aria-label="Site">
         <a href="{{ '/' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ '/#publications' | relative_url }}">Publications</a>
         <a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' %} aria-current="page"{% endif %}>Blog</a>
       </nav>
     </div>
