@@ -1,0 +1,29 @@
+{%- if site.goatcounter -%}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Page views are counted by GoatCounter itself. This also counts clicks on
+  // links that leave the site, the email link and PDFs, as events named after
+  // where they go (e.g. "scholar.google.com/citations?user=...", "email").
+  (function () {
+    function track(e) {
+      if (e.type === "auxclick" && e.button !== 1) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      var gc = window.goatcounter;
+      if (!a || !gc || !gc.count) return;
+      var u = new URL(a.href, location.href);
+      var path;
+      if (u.protocol === "mailto:") path = "email";
+      else if (u.host !== location.host) path = u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, "") + u.search;
+      else if (/\.pdf$/i.test(u.pathname)) path = u.pathname;
+      else return;
+      gc.count({
+        path: path,
+        title: (a.getAttribute("aria-label") || a.textContent || "").replace(/\s+/g, " ").trim(),
+        event: true
+      });
+    }
+    document.addEventListener("click", track);
+    document.addEventListener("auxclick", track);
+  })();
+</script>
+{%- endif %}

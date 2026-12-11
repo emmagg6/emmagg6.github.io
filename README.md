@@ -91,6 +91,14 @@ Other images go in `assets/img/` (jpg, jpeg, png or webp):
   `<a href="https://example.org/">Saxe Lab</a>`.
 - Colours and fonts: `assets/css/style.css` (variables at the top).
 
+## Analytics
+
+Visits and link clicks are counted with GoatCounter (no cookies); see them at
+https://emmagg6.goatcounter.com. Page views show under each page's path. Clicks on
+links that leave the site, the email icon and PDFs show as events named after the
+destination, e.g. `scholar.google.com/...`, `doi.org/...` or `email`. New links are
+counted automatically. To turn counting off, delete `goatcounter:` in `_config.yml`.
+
 ## Publish
 
 1. One-time setup: on GitHub, Settings → Pages → Build and deployment →

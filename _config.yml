@@ -25,6 +25,11 @@ photo_caption: ""
 # PDF-only posts: put PDFs in blog/ named YYYY-MM-DD-title-of-post.pdf, with
 # optional titles and summaries in _data/blog.yml.
 
+# Analytics ---------------------------------------------------------------
+# Visits and link clicks are counted by GoatCounter; the dashboard is at
+# https://emmagg6.goatcounter.com. Delete this line to turn counting off.
+goatcounter: emmagg6
+
 markdown: kramdown
 permalink: pretty
 
